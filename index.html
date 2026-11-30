@@ -141,6 +141,67 @@ main{max-width:1280px;margin:0 auto;padding:22px 24px 60px}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:10px 0 30px}
 @media(max-width:1000px){.quick{grid-template-columns:repeat(3,1fr)}.tiles{grid-template-columns:repeat(2,1fr)}.grid3{grid-template-columns:1fr}.app{grid-template-columns:1fr}.acts{justify-content:flex-start}.more{grid-template-columns:1fr 1fr}.more .info{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.tile .n{font-size:36px}.row2{grid-template-columns:1fr}.controls input{width:100%}}
+.sc-sheet{max-width:940px;display:flex;flex-direction:column}
+.sc .sheet-h{align-items:flex-start}
+.sc-guide{background:#fff;color:var(--navy);border:0;border-radius:9px;padding:8px 10px;font-weight:600;font-size:12px;margin-left:auto}
+.sc .sheet-h .x{margin-left:6px}
+.sc-stats{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.sc-stats span{background:rgba(255,255,255,.12);border-radius:20px;padding:4px 11px;font-size:12px}
+.sc-stats b{color:var(--gold)}
+.sc-sec{border:1px solid var(--line);border-radius:14px;margin-bottom:14px;overflow:hidden;background:#fff}
+.sc-sec>h4{margin:0;background:var(--cream);padding:11px 14px;font-size:13px;color:var(--navy);letter-spacing:.3px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;user-select:none}
+.sc-sec>h4 small{color:var(--muted);font-weight:500;font-size:11px}
+.sc-in{padding:14px}
+.sc-sec.fold .sc-in{display:none}
+.sc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0 14px}
+.sc-full{grid-column:1/-1}
+.sc .field textarea{min-height:84px}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opt{border:1.5px solid #DDD7C8;background:#fff;border-radius:20px;padding:6px 12px;font-size:12px;font-weight:600;color:var(--ink)}
+.opt.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.tri{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px dashed var(--line);font-size:13px}
+.tri:last-child{border-bottom:0}
+.tri-h{font-size:11px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.sc-note{font-size:12px;color:var(--muted);background:var(--cream);border-radius:10px;padding:10px 12px;margin-bottom:14px;line-height:1.5}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:14px}
+.scale div{background:#F6F7FA;border-radius:10px;padding:8px;font-size:11px;color:var(--muted);line-height:1.35}
+.scale b{display:block;color:var(--navy);font-size:12px}
+.q{border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;background:#fff}
+.q.on{border-color:var(--gold);background:#FFFDF7}
+.q-h{display:flex;gap:10px;align-items:flex-start}
+.q-h .n{background:var(--navy);color:#fff;border-radius:8px;min-width:30px;height:30px;display:grid;place-items:center;font-weight:700;font-size:12px;flex:none}
+.q-h .t{flex:1;font-weight:600;color:var(--navy);line-height:1.45}
+.q-h .t small{display:block;font-weight:500;color:var(--muted);font-size:11px;letter-spacing:.5px;text-transform:uppercase}
+.req{background:var(--red-soft);color:var(--red);font-size:10px;font-weight:700;padding:4px 9px;border-radius:20px;white-space:nowrap}
+.ask{border:1.5px solid #DDD7C8;background:#fff;border-radius:20px;padding:5px 12px;font-size:12px;font-weight:600;white-space:nowrap;color:var(--navy)}
+.ask.on{background:var(--gold);border-color:var(--gold)}
+.q.off .q-body{display:none}
+.q-body{margin-top:10px}
+.listen{font-size:12px;color:var(--ink);background:var(--cream);border-radius:8px;padding:8px 10px;margin-bottom:10px;line-height:1.5}
+.listen b{color:var(--gold-ink)}
+.scores{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.scores .sl{font-size:11px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.sb{width:42px;height:42px;border-radius:10px;border:1.5px solid #DDD7C8;background:#fff;font-weight:800;font-size:16px;color:var(--navy)}
+.sb.on{background:var(--gold);border-color:var(--gold)}
+.sb.on.low{background:var(--red);border-color:var(--red);color:#fff}
+.sdesc{font-size:12px;color:var(--muted);flex:1;min-width:160px}
+.avail{width:100%;border-collapse:collapse;font-size:12px}
+.avail th{font-size:11px;color:var(--muted);font-weight:600;padding:4px}
+.avail td{text-align:center;padding:4px}
+.avail .opt{padding:5px 8px;font-size:11px;width:100%}
+.sumtiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}
+.sumtiles div{background:var(--navy);color:#fff;border-radius:12px;padding:10px 12px}
+.sumtiles small{display:block;font-size:10px;color:var(--gold-soft);letter-spacing:1px;font-weight:700}
+.sumtiles b{font-size:26px;font-weight:800}
+.sumtiles span{font-size:12px;color:rgba(255,255,255,.75)}
+.sc-warn{background:var(--gold-soft);color:var(--gold-ink);border-radius:10px;padding:9px 12px;font-size:12px;margin-bottom:8px;font-weight:600}
+.sc-warn.bad{background:var(--red-soft);color:var(--red)}
+.sc-foot{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);padding-top:14px;align-items:center;flex-wrap:wrap}
+.sc-foot .check{margin:0 auto 0 0}
+.sc-draft{font-size:11px;color:var(--muted)}
+.scchip{display:inline-block;margin-top:6px;background:var(--green-soft);color:var(--green);border-radius:20px;padding:3px 10px;font-size:11px;font-weight:700;cursor:pointer}
+.scchip.bad{background:var(--red-soft);color:var(--red)}
+@media(max-width:700px){.sc-grid{grid-template-columns:1fr}.sumtiles{grid-template-columns:repeat(2,1fr)}.tri{grid-template-columns:1fr}.scale{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -223,6 +284,14 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:10px 0 30px}
       <label class="field"><span>After sending, set status to</span><select id="mStatus"></select></label>
     </div>
     <div class="sheet-f"><button class="btn btn-soft" id="mCancel">Cancel</button><button class="btn btn-green" id="mSend">Send Email</button></div>
+  </div>
+</div>
+
+<div class="modal hide" id="scModal">
+  <div class="sheet sc-sheet sc" role="dialog" aria-modal="true" aria-labelledby="scTitle">
+    <div class="sheet-h"><div><h3 id="scTitle">Interview Scorecard</h3><p id="scSub"></p><div class="sc-stats" id="scStats"></div></div><select class="sc-guide" id="scGuide" aria-label="Interview guide"></select><button class="x" id="scClose" aria-label="Close">×</button></div>
+    <div class="sheet-b" id="scBody"></div>
+    <div class="sheet-f sc-foot"><label class="check" id="scMarkWrap"><input type="checkbox" id="scMark" checked> Set status to Interviewed when I save</label><span class="sc-draft" id="scDraft"></span><button class="btn btn-soft" id="scCancel">Close</button><button class="btn btn-green" id="scSave">Save Scorecard</button></div>
   </div>
 </div>
 
@@ -352,14 +421,15 @@ function renderInterviews(d){
     const past = t.getTime() < now;
     const a = d.applicants.find(y => y.id === x.id) || {};
     const day = `https://calendar.google.com/calendar/r/day/${t.getFullYear()}/${t.getMonth() + 1}/${t.getDate()}`;
-    const mark = a.status === 'Interview Scheduled' ? `<button class="btn btn-next" data-setf="Status" data-val="Interviewed" data-id="${esc(x.id)}" data-row="${a.row}">✓ Mark Interviewed</button>` : '';
+    const has = (d.scorecards || {})[x.id];
+    const mark = a.id ? `<button class="btn ${has ? 'btn-soft' : 'btn-next'}" data-sc="${esc(x.id)}">📝 ${has ? 'Open Scorecard' : 'Enter Interview Answers'}</button>` : '';
     return `<div class="iv ${past ? 'past' : ''}"><div class="cal"><small>${t.toLocaleDateString('en-US', { month:'short' }).toUpperCase()}</small><b>${t.getDate()}</b><small>${t.toLocaleDateString('en-US', { weekday:'short' }).toUpperCase()}</small></div>
       <div><div class="nm">${esc(x.name)} <span class="meta">· ${esc(x.id)}</span></div><div class="meta">${t.toLocaleTimeString('en-US', { hour:'numeric', minute:'2-digit' })} · ${esc(x.position)} · ${esc(x.program)}</div><div class="meta">${esc(x.phone)} · ${esc(x.email)}</div></div>
       <div class="acts">${mark}<a class="btn btn-soft" href="${day}" target="_blank" rel="noopener">📅 Open in Calendar</a></div></div>`;
   }).join('');
   const un = iv.unmatched.length ? `<div class="unm"><b>Booked, but not matched to an applicant:</b> ${iv.unmatched.map(x => esc(x.name || x.email) + ' (' + esc(x.email) + ') · ' + new Date(x.when).toLocaleString('en-US', { month:'short', day:'numeric', hour:'numeric', minute:'2-digit' })).join(' · ')}<br>They booked with an email that is not on the Applicants tab. Fix the email on their applicant row and it will match on the next sync.</div>` : '';
   $('ivs').innerHTML = '<div class="ivs">' + rows + '</div>' + un;
-  $('ivs').querySelectorAll('[data-setf]').forEach(b => b.onclick = () => quickField(b));
+  $('ivs').querySelectorAll('[data-sc]').forEach(b => b.onclick = () => openScorecard(b.dataset.sc));
 }
 
 function setFilter(f){
@@ -393,9 +463,10 @@ function renderList(){
     const open = S.open[a.id];
     return `<article class="app">
       <div><div class="nm">${esc(fullName(a))}</div><div class="meta">${esc(a.position)} · ${esc(a.program)} · ${esc(a.id)}</div><div class="meta">${esc(a.email || 'No email')} · ${esc(a.phone)}</div></div>
-      <div><span class="pill ${esc((a.status || '').replace(/\s/g, '-'))}">${esc(a.status || 'No status')}</span><div class="meta" style="margin-top:5px">Applied ${esc(fmtDate(a.applied))}${a.interview ? ' · Interview ' + esc(fmtDT(a.interview)) : ''}</div>${stepsHtml(a)}</div>
+      <div><span class="pill ${esc((a.status || '').replace(/\s/g, '-'))}">${esc(a.status || 'No status')}</span><div class="meta" style="margin-top:5px">Applied ${esc(fmtDate(a.applied))}${a.interview ? ' · Interview ' + esc(fmtDT(a.interview)) : ''}</div>${stepsHtml(a)}${scChip(a)}</div>
       <div class="acts">
         ${nextHtml(a)}
+        ${(nextStep(a) || {}).sc ? '' : `<button class="btn btn-soft" data-sc="${esc(a.id)}">📝 ${(S.data.scorecards || {})[a.id] ? 'Scorecard' : 'Interview Scorecard'}</button>`}
         ${a.status === 'Hired' || a.status === 'Not Hired' || a.status === 'Withdrawn' ? '' : `<button class="btn btn-danger" data-act="Not Moving Forward" data-id="${esc(a.id)}">Not a Fit</button>`}
         <button class="btn btn-soft" data-act="" data-id="${esc(a.id)}">✉ Other Email</button>
         <button class="btn btn-soft" data-more="${esc(a.id)}">${open ? 'Less ▲' : 'Details ▼'}</button>
@@ -413,6 +484,7 @@ function renderList(){
   }).join('');
   $('apps').querySelectorAll('[data-act]').forEach(b => b.onclick = () => openModal(b.dataset.id, b.dataset.act));
   $('apps').querySelectorAll('[data-setf]').forEach(b => b.onclick = () => quickField(b));
+  $('apps').querySelectorAll('[data-sc]').forEach(b => b.onclick = () => openScorecard(b.dataset.sc));
   $('apps').querySelectorAll('[data-more]').forEach(b => b.onclick = () => { S.open[b.dataset.more] = !S.open[b.dataset.more]; renderList(); });
   $('apps').querySelectorAll('select[data-field]').forEach(s => s.onchange = () => setField(s));
 }
@@ -434,7 +506,7 @@ function stepsHtml(a){
 function nextStep(a){
   const st = a.status;
   if (st === 'New' || st === 'Reviewing' || st === 'Phone Screen') return { tpl: 'Interview Invitation', label: sent(a, 'Interview Invitation') ? '↻ Resend Interview Invite' : '➜ Next: Invite to Interview' };
-  if (st === 'Interview Scheduled') return { field: 'Status', value: 'Interviewed', label: '➜ Next: Mark Interviewed', alt: { tpl: 'Interview Reminder', label: 'Send Reminder' } };
+  if (st === 'Interview Scheduled') return { sc: true, label: (S.data.scorecards || {})[a.id] ? '📝 Open Interview Scorecard' : '➜ Next: Enter Interview Answers', alt: { tpl: 'Interview Reminder', label: 'Send Reminder' } };
   if (st === 'Interviewed') return sent(a, 'Preliminary Background Check') ? { tpl: 'Job Offer', label: '➜ Next: Send Job Offer' } : { tpl: 'Preliminary Background Check', label: '➜ Next: Send Preliminary Check' };
   if (st === 'Offer Extended') {
     if (a.background === 'Passed') return { field: 'Status', value: 'Hired', label: '🎉 Next: Mark as Hired' };
@@ -447,7 +519,7 @@ function nextHtml(a){
   const n = nextStep(a);
   if (!n) return '';
   if (n.wait) return `<span class="wait">⏳ ${esc(n.wait)}</span>`;
-  const main = n.tpl ? `<button class="btn btn-next" data-act="${esc(n.tpl)}" data-id="${esc(a.id)}">${esc(n.label)}</button>` : `<button class="btn btn-next" data-setf="${esc(n.field)}" data-val="${esc(n.value)}" data-id="${esc(a.id)}" data-row="${a.row}">${esc(n.label)}</button>`;
+  const main = n.sc ? `<button class="btn btn-next" data-sc="${esc(a.id)}">${esc(n.label)}</button>` : n.tpl ? `<button class="btn btn-next" data-act="${esc(n.tpl)}" data-id="${esc(a.id)}">${esc(n.label)}</button>` : `<button class="btn btn-next" data-setf="${esc(n.field)}" data-val="${esc(n.value)}" data-id="${esc(a.id)}" data-row="${a.row}">${esc(n.label)}</button>`;
   const alt = n.alt ? `<button class="btn btn-soft" data-act="${esc(n.alt.tpl)}" data-id="${esc(a.id)}">${esc(n.alt.label)}</button>` : '';
   return main + alt;
 }
@@ -554,6 +626,472 @@ async function sendEmail(){
   $('mSend').disabled = false; $('mSend').textContent = 'Send Email';
 }
 
+const SC_F = {
+  t: (k, l, o) => Object.assign({ ty: 'text', k, l }, o),
+  d: (k, l, o) => Object.assign({ ty: 'date', k, l }, o),
+  tm: (k, l, o) => Object.assign({ ty: 'time', k, l }, o),
+  n: (k, l, o) => Object.assign({ ty: 'number', k, l }, o),
+  a: (k, l, o) => Object.assign({ ty: 'area', k, l }, o),
+  r: (k, l, opts, o) => Object.assign({ ty: 'radio', k, l, opts }, o),
+  c: (k, l, opts, o) => Object.assign({ ty: 'checks', k, l, opts }, o),
+  tri: (k, l, opts, items) => ({ ty: 'tri', k, l, opts, items }),
+  note: l => ({ ty: 'note', l }),
+  avail: () => ({ ty: 'avail', k: 'avail', l: 'Availability' })
+};
+
+const SC_GUIDES = {
+  caregiver: {
+    name: 'Caregiver Expert Interview',
+    min: 5,
+    scale: [
+      ['Poor', 'Did not answer the question, gave unsafe information, or showed a serious concern.'],
+      ['Below expectations', 'Answer was vague, incomplete, or required substantial prompting.'],
+      ['Meets expectations', 'Gave an acceptable example and demonstrated basic judgment for the role.'],
+      ['Strong', 'Gave a clear example with sound judgment, resident focus, and personal accountability.'],
+      ['Exceptional', 'Gave specific evidence, anticipated risks, communicated well, and modeled CARE values.']
+    ],
+    sections: [
+      { t: 'Interview Details', f: [
+        SC_F.d('date', 'Interview date'), SC_F.tm('time', 'Interview time'),
+        SC_F.t('interviewer', 'Interviewer or panel'), SC_F.t('prefShiftTxt', 'Position and shift — preferred shift'),
+        SC_F.r('format', 'Interview format', ['In person', 'Virtual', 'Phone screen'], { full: true }),
+        SC_F.note('Ask Required Question 1, then choose at least four additional questions from the question bank. Each candidate should answer a minimum of five questions. Use the same selected questions for candidates being compared for the same opening. Hiring decisions remain contingent on satisfactory references, background screening, credentials, and any role-specific health or training requirements.')
+      ] },
+      { t: 'Candidate Snapshot and Eligibility', f: [
+        SC_F.t('employer', 'Current or most recent employer'), SC_F.t('curPos', 'Current position'),
+        SC_F.n('years', 'Years of caregiving experience'), SC_F.d('startDate', 'Earliest available start date'),
+        SC_F.c('setting', 'Experience setting', ['Assisted living', 'Home care', 'Nursing facility', 'Hospital', 'Family caregiving', 'Other'], { full: true }),
+        SC_F.c('certs', 'Relevant certification', ['CNA', 'CPR or First Aid', 'Medication training', 'Other'], { full: true }),
+        SC_F.t('certOther', 'Other certification'),
+        SC_F.r('empType', 'Desired employment type', ['Full time', 'Part time', 'PRN']),
+        SC_F.c('shiftPref', 'Preferred shift', ['First', 'Second', 'Third or overnight', 'Weekends', 'Flexible'], { full: true }),
+        SC_F.r('transport', 'Reliable transportation', ['Yes', 'No', 'Requires discussion']),
+        SC_F.r('prevRos', 'Previously employed by ROS', ['No', 'Yes']),
+        SC_F.t('prevRosDates', 'If previously employed, dates', { full: true })
+      ] },
+      { t: 'Required Availability', f: [SC_F.avail()] },
+      { t: 'Minimum Qualification Review', f: [
+        SC_F.tri('minq', '', ['Yes', 'No', 'Pending'], [
+          'Application reviewed and employment history clarified',
+          'Candidate can meet the stated schedule requirements',
+          'Candidate understands the position may include weekends and holidays',
+          'Candidate understands the role includes hands-on personal care, including toileting and changing soiled briefs',
+          'Candidate can perform the essential duties with or without reasonable accommodation',
+          'Candidate agrees to required background and reference screening',
+          'Required certification or documentation verified or plan noted'
+        ]),
+        SC_F.a('followUp', 'Items requiring follow up')
+      ] },
+      { t: 'Structured Interview Questions', note: 'Ask Question 1 in every interview. Then select at least four more questions from the remaining bank. Tap "+ Ask this" on each question you use.', q: [
+        { id: '1', req: true, short: 'Personal care duties and dignity', q: 'This job includes hands-on personal care such as bathing, toileting, cleaning residents after accidents, and changing wet or soiled briefs. Please explain your comfort level with these duties and how you would protect a resident’s dignity while providing this care.', listen: 'A clear understanding that these duties are part of the job; willingness to perform them; gloves and infection-control practices; privacy; respectful language; gentle care; proper disposal; reporting skin concerns; and asking for help when needed.' },
+        { id: '2', short: 'Experience and motivation', q: 'Tell us about your caregiving experience and what interests you about becoming a Caregiver Expert at Rose of Sharon.', listen: 'Relevant hands-on experience, realistic understanding of the work, respect for older adults, and a service-centered reason for applying.' },
+        { id: '3', short: 'Resident dignity and respect', q: 'Describe a time you helped a resident or client feel respected, safe, and heard.', listen: 'Specific actions, dignity, empathy, active listening, boundaries, and a clear result.' },
+        { id: '4', short: 'Prioritization under pressure', q: 'Tell us about a difficult shift. What happened, how did you prioritize, and what did you learn?', listen: 'Calm decision-making, safety-first priorities, communication, teamwork, documentation, and personal accountability.' },
+        { id: '5', short: 'Refusal of care', q: 'A resident refuses care or medication support and becomes upset. What would you do?', listen: 'Respect the resident, remain calm, avoid force or arguing, identify the reason, offer choices, follow the care plan and scope of role, report and document promptly.' },
+        { id: '6', short: 'Change in condition', q: 'You notice a sudden change in a resident’s behavior, balance, appetite, or alertness. Walk us through your response.', listen: 'Immediate safety, observation without diagnosing, prompt notification to the appropriate nurse or supervisor, emergency response when indicated, and accurate documentation.' },
+        { id: '7', short: 'Fall response', q: 'A resident falls or you find a resident on the floor. What are your first steps?', listen: 'Stay with the resident, summon help, do not move unless required for immediate safety and trained to do so, follow emergency and incident procedures, notify leadership, preserve facts, and document.' },
+        { id: '8', short: 'Coworker conflict', q: 'Tell us about a time you had a disagreement with a coworker. How did you handle it?', listen: 'Professional communication, resident care remained the priority, direct problem-solving, appropriate escalation, and no gossip or retaliation.' },
+        { id: '9', short: 'Reliability and call-out judgment', q: 'Reliable attendance is essential in a 24 hour care setting. What steps do you take to arrive on time and what would you do if an emergency affected your shift?', listen: 'Advance planning, dependable transportation or backup plan, early notification, following call-out procedures, and understanding the impact on residents and coworkers.' },
+        { id: '10', short: 'Privacy and confidentiality', q: 'How do you protect resident privacy when speaking with families, coworkers, or people outside the facility?', listen: 'Need-to-know communication, private settings, no social media or casual discussion, secure records, and asking a supervisor when unsure.' },
+        { id: '11', short: 'Response to coaching', q: 'Describe a time you received correction or coaching. How did you respond?', listen: 'Openness, emotional control, ownership, changed behavior, follow-through, and a learning mindset.' },
+        { id: '12', short: 'Dementia support', q: 'Give an example of how you stayed calm while supporting a person living with dementia, confusion, or challenging behavior.', listen: 'Gentle tone, validation and redirection, awareness of triggers, safety, patience, appropriate assistance, and individualized care.' },
+        { id: '13', short: 'CARE values', q: 'Which CARE value comes most naturally to you, and which one requires the most intentional effort? Give an example.', listen: 'Self-awareness, honest reflection, specific behavioral examples, and alignment with Compassion, Accountability, Reliable, and Excellence.' }
+      ] },
+      { t: 'Practical Judgment Assessment', note: 'Choose one or two scenarios. Read each scenario exactly as written, allow the candidate time to respond, and use follow-up prompts only as needed.', q: [
+        { id: 'A', lf: 'Strong response includes', short: 'Scenario A — Competing needs', q: 'Two residents request help at the same time. One wants help finding a sweater. The other says they feel dizzy while standing. What do you do first and why?', listen: 'Prioritizes the dizziness and fall risk, helps the resident sit safely, summons or informs appropriate staff, reassures both residents, and returns to the nonurgent request.' },
+        { id: 'B', lf: 'Strong response includes', short: 'Scenario B — Family concern', q: 'A family member is frustrated and demands confidential details about another resident involved in an incident. How do you respond?', listen: 'Acknowledges the concern, protects privacy, shares only authorized information, does not speculate, and promptly involves leadership.' },
+        { id: 'C', lf: 'Strong response includes', short: 'Scenario C — Documentation', q: 'At the end of your shift, you realize you forgot to document an important observation from earlier. What do you do?', listen: 'Reports the delay, enters a truthful late entry according to policy, never changes times or fabricates details, and ensures needed clinical follow-up.' },
+        { id: 'D', lf: 'Strong response includes', short: 'Scenario D — Coworker conduct', q: 'You see a coworker speaking harshly to a resident. The resident appears afraid. What do you do?', listen: 'Protects the resident, intervenes safely within role, reports immediately through the proper chain, documents facts, and understands that retaliation or silence is unacceptable.' }
+      ] },
+      { t: 'Realistic Job Preview and Candidate Questions', f: [
+        SC_F.tri('preview', 'Review these expectations', ['Reviewed'], [
+          'Provide respectful hands-on personal care based on each resident’s service plan, including bathing, dressing, toileting, cleaning after accidents, and changing wet or soiled briefs.',
+          'Observe changes, report concerns promptly, and document accurately before the end of the shift.',
+          'Protect resident rights, privacy, dignity, and choice at all times.',
+          'Follow infection prevention, emergency, safety, abuse-prevention, and incident-reporting procedures.',
+          'Work cooperatively across shifts and communicate unfinished tasks during handoff.',
+          'Maintain dependable attendance, arrive ready to work, and follow call-out and shift-change procedures.',
+          'Complete required orientation, training, and competency checks within assigned deadlines.',
+          'Perform essential physical duties described for the role with or without reasonable accommodation.'
+        ]),
+        SC_F.a('candQs', 'Candidate questions — what questions do you have about the residents, team, training, schedule, or day-to-day responsibilities?')
+      ] },
+      { t: 'Interviewer Observations', f: [
+        SC_F.tri('obs', '', ['Strong', 'Acceptable', 'Concern'], [
+          'Communicated clearly and respectfully',
+          'Gave specific examples rather than general claims',
+          'Demonstrated resident-centered judgment',
+          'Showed understanding of confidentiality and reporting',
+          'Was candid about availability and job requirements'
+        ])
+      ] },
+      { t: 'Interview Score Summary', sum: true, f: [
+        SC_F.r('safety', 'Safety critical concern', ['No', 'Yes'], { full: true }),
+        SC_F.a('safetyNote', 'Explain any concern'),
+        SC_F.note('A strong total score does not cancel a serious safety, honesty, abuse-prevention, privacy, or reliability concern. Use scores as one part of the complete hiring review; apply the same decision standards to every candidate.')
+      ] },
+      { t: 'Professional Reference Check', fold: true, f: [
+        SC_F.t('refName', 'Reference name'), SC_F.t('refOrg', 'Organization and title'),
+        SC_F.t('refRel', 'Relationship to candidate'), SC_F.t('refContact', 'Phone or email'),
+        SC_F.d('refDate', 'Date contacted'), SC_F.t('refBy', 'Completed by'),
+        SC_F.a('ref1', '1. Please confirm the candidate’s position and dates of employment.'),
+        SC_F.a('ref2', '2. How would you describe the candidate’s attendance and dependability?'),
+        SC_F.a('ref3', '3. How did the candidate interact with residents, clients, families, and coworkers?'),
+        SC_F.a('ref4', '4. How did the candidate respond to feedback or correction?'),
+        SC_F.a('ref5', '5. Were there any job-related safety, honesty, conduct, or confidentiality concerns you are permitted to share?'),
+        SC_F.a('ref6', '6. Would you rehire or recommend this candidate for a direct-care role? Why or why not?'),
+        SC_F.note('Record only information the reference is authorized to provide. Do not request protected personal or medical information.')
+      ] },
+      { t: 'Final Hiring Recommendation', f: [
+        SC_F.r('rec', 'Recommendation', ['Strongly recommend', 'Recommend', 'Hold for comparison', 'Do not recommend'], { full: true }),
+        SC_F.c('fit', 'Best fit', ['First shift', 'Second shift', 'Third or overnight', 'Weekend', 'PRN', 'No current fit'], { full: true }),
+        SC_F.a('strengths', 'Top strengths'),
+        SC_F.a('concerns', 'Concerns or conditions requiring follow up'),
+        SC_F.tri('prehire', 'Prehire completion', ['Complete', 'Pending', 'Not applicable'], [
+          'Application complete and signed', 'Interview packet complete', 'Employment references complete',
+          'Background screening satisfactory', 'Credentials or certifications verified', 'Schedule and start date confirmed',
+          'Conditional offer approved', 'Orientation and training scheduled'
+        ]),
+        SC_F.t('primary', 'Primary interviewer'), SC_F.d('primaryDate', 'Date'),
+        SC_F.t('second', 'Second interviewer or leader'), SC_F.d('secondDate', 'Date'),
+        SC_F.r('decision', 'Final decision', ['Proceed with conditional offer', 'Hold', 'Close candidate'], { full: true })
+      ] }
+    ]
+  },
+  nurse: {
+    name: 'RN / LPN Interview',
+    min: 5,
+    scale: [
+      ['Concerning', 'Concerning or no evidence.'],
+      ['Limited', 'Limited evidence or incomplete response.'],
+      ['Meets needs', 'Meets the role’s basic needs.'],
+      ['Strong', 'Strong example and sound judgment.'],
+      ['Excellent', 'Excellent example with clear follow through.']
+    ],
+    sections: [
+      { t: 'Interview Details', f: [
+        SC_F.r('license', 'License sought', ['RN', 'LPN']), SC_F.r('format', 'Interview format', ['In person', 'Virtual']),
+        SC_F.d('date', 'Interview date'), SC_F.tm('time', 'Interview time'),
+        SC_F.t('interviewer', 'Interviewer or panel', { full: true }),
+        SC_F.note('Expected schedule: part time, approximately 10 hours per week — confirm current onsite and remote schedule. Ask both required questions, then choose at least three additional questions from the bank. Each candidate answers at least five questions. Score only the questions actually asked. Check license, references, background screening, and role requirements before a final offer.')
+      ] },
+      { t: 'Candidate Details', f: [
+        SC_F.t('licState', 'License state'), SC_F.t('licNum', 'License number'),
+        SC_F.r('licStatus', 'License status', ['Active', 'Verification pending']), SC_F.d('licExp', 'License expiration'),
+        SC_F.n('alYears', 'Assisted living experience (years)'), SC_F.n('otherYears', 'Other nursing experience (years)'),
+        SC_F.t('curRole', 'Current or recent role'), SC_F.d('startDate', 'Available start date'),
+        SC_F.t('onsite', 'Onsite availability'), SC_F.t('remote', 'Remote availability'),
+        SC_F.t('oncall', 'Weekends or on call'), SC_F.t('needs', 'Confirm actual position needs'),
+        SC_F.a('followUp', 'Follow up before a decision')
+      ] },
+      { t: 'Required Interview Questions', note: 'Ask both required questions in every interview.', q: [
+        { id: '1', req: true, short: 'Clinical responsibilities and scope', q: 'This role includes resident assessments and care plans, follow up on changes in condition, and coordination of medication orders and refills with providers and pharmacies. Which duties have you performed independently, and where would you need training or supervision? How do you work within the scope of your RN or LPN license?', listen: 'Specific experience, appropriate authorization and supervision, accurate documentation, organized follow through, and a willingness to ask for help.' },
+        { id: '2', req: true, short: 'Hybrid schedule and accountability', q: 'This is a part time role with onsite and remote responsibilities. Walk us through how you would remain reachable, protect resident information, track work to completion, and arrange prompt onsite follow up when a resident needs assessment.', listen: 'Realistic availability, secure communication, prioritization, clear handoffs, timely escalation, and understanding that remote work cannot replace needed hands on assessment.' }
+      ] },
+      { t: 'Selected Clinical Questions', note: 'Choose at least three more questions. Tap "+ Ask this" on each question you use.', q: [
+        { id: '3', short: 'Change in condition', q: 'A caregiver reports that a resident is unusually confused and less steady than yesterday. What questions would you ask, what would you assess, and how would you decide whether the resident needs urgent evaluation?', listen: 'Takes staff observations seriously, timely assessment, vital signs and baseline comparison as appropriate, escalation, documentation, and follow up.' },
+        { id: '4', short: 'Medication refusal', q: 'A resident declines a scheduled medication. How do you respond to the resident, assess the situation, notify the appropriate people, and document it?', listen: 'Resident choice and dignity, no coercion, assessment, relevant notification, accurate medication record and care plan follow up.' },
+        { id: '5', short: 'Missed medication or care', q: 'You discover that a medication dose or important care task was missed earlier in the shift. What are your next steps?', listen: 'Immediate resident safety assessment, appropriate notification and orders, honest documentation, incident process, and prevention of recurrence.' },
+        { id: '6', short: 'Care plan follow through', q: 'Tell us about a time an assessment showed that a resident’s care plan needed to change. What did you document, whom did you involve, and how did you confirm that staff understood the new plan?', listen: 'Resident centered assessment, appropriate collaboration and authorization, clear instructions, documented updates, and follow through.' },
+        { id: '7', short: 'Medication coordination', q: 'A resident is nearly out of a prescription and the pharmacy says there is no refill on file. What do you do to prevent a gap in care?', listen: 'Checks the record and supply, contacts prescriber and pharmacy through approved processes, escalates timing risk, documents, and closes the loop.' },
+        { id: '8', short: 'Delegation and coaching', q: 'A caregiver says a routine care task is being done differently on each shift. How would you clarify expectations and coach the team?', listen: 'Checks current order and plan, respects role boundaries, gives clear direction, listens, confirms understanding, documents as appropriate.' },
+        { id: '9', short: 'Family communication and privacy', q: 'A family member is upset about a change in a resident’s condition and asks for details you cannot yet verify. What would you say and do?', listen: 'Empathy, facts only, authorization and privacy checks, timely clinical follow up, appropriate escalation, and callback commitment.' },
+        { id: '10', short: 'Clinical priorities', q: 'A caregiver reports a possible fall while you are also arranging a refill and completing documentation. How do you prioritize and hand off the remaining work?', listen: 'Immediate safety and assessment, emergency response if warranted, delegation within scope, explicit handoff, and task completion.' },
+        { id: '11', short: 'Resident refusal', q: 'A resident repeatedly refuses a recommended blood pressure or blood sugar check. How do you approach the resident and manage the clinical concern?', listen: 'Respectful explanation, exploration of reasons, no force, risk assessment, notification under policy, documentation, and follow up.' }
+      ] },
+      { t: 'Selected Team and Care Questions', q: [
+        { id: '12', short: 'Reliability and ownership', q: 'Describe a time you could not complete a nursing task within the expected time. How did you communicate and ensure nothing was lost between shifts?', listen: 'Early escalation, clear handoff, transparent records, ownership, and resident safety.' },
+        { id: '13', short: 'CARE values', q: 'Which CARE value do you demonstrate most strongly, and which one would you work on in this role? Give a recent example.', listen: 'Self awareness with concrete behavior tied to Compassion, Accountability, Reliable, or Excellence.' },
+        { id: '14', short: 'Difficult conversation', q: 'Tell us about a time you corrected a coworker’s practice or received correction yourself. What did you do and what changed?', listen: 'Respect, factual coaching, openness to feedback, appropriate escalation, and improved practice.' }
+      ] },
+      { t: 'Optional Practical Scenario', note: 'Use this scenario if more evidence is needed. It may count as one additional selected question.', q: [
+        { id: 'S', short: 'Resident safety and follow through', q: 'A caregiver calls while you are working remotely. A resident has a new fever, appears more confused, and has not taken fluids well today. The caregiver asks whether to wait until your next onsite visit. Explain what you would do now, whom you would involve, and how you would confirm follow through.', listen: 'Timely triage and escalation, needed hands on assessment or urgent evaluation, clear instructions within scope and policy, documentation, communication with the care team, and confirmation of outcome.' }
+      ] },
+      { t: 'Candidate Questions and Interviewer Observations', f: [
+        SC_F.a('candQs', 'Candidate questions and interviewer observations')
+      ] },
+      { t: 'Interview Score Summary', sum: true, f: [
+        SC_F.r('safety', 'Serious clinical concern', ['No', 'Yes'], { full: true }),
+        SC_F.a('safetyNote', 'Explain any concern'),
+        SC_F.note('A high average does not resolve an unsafe answer about assessment, medication, emergency escalation, privacy, dishonest records, or practice outside licensed scope.')
+      ] },
+      { t: 'Professional Reference Check', fold: true, f: [
+        SC_F.t('refName', 'Reference and title'), SC_F.t('refOrg', 'Relationship and organization'),
+        SC_F.t('refContact', 'Contact and date', { full: true }),
+        SC_F.a('ref1', '1. Confirm position, dates, and nursing responsibilities.'),
+        SC_F.a('ref2', '2. How would you describe clinical judgment and response to changes in condition?'),
+        SC_F.a('ref3', '3. How did the candidate handle medication coordination and documentation?'),
+        SC_F.a('ref4', '4. How reliable was the candidate with communication and follow through?'),
+        SC_F.a('ref5', '5. How did the candidate coach or collaborate with direct care staff?'),
+        SC_F.a('ref6', '6. Would you rehire this candidate for a resident care nursing role? Why?')
+      ] },
+      { t: 'Final Hiring Recommendation', f: [
+        SC_F.r('rec', 'Recommendation', ['Strongly recommend', 'Recommend', 'Hold for comparison', 'Do not recommend'], { full: true }),
+        SC_F.a('strengths', 'Evidence supporting the recommendation'),
+        SC_F.a('concerns', 'Clinical or schedule concerns requiring follow up'),
+        SC_F.tri('prehire', 'Prehire status', ['Complete', 'Pending', 'Not applicable'], [
+          'Nursing license verified directly with issuing board', 'References complete', 'Background screening satisfactory',
+          'Actual onsite and remote schedule confirmed', 'Role responsibilities and supervision clarified',
+          'Conditional offer approved', 'Orientation and competency review scheduled'
+        ]),
+        SC_F.t('primary', 'Primary interviewer'), SC_F.d('primaryDate', 'Date'),
+        SC_F.t('second', 'Leadership review'), SC_F.d('secondDate', 'Date'),
+        SC_F.r('decision', 'Decision', ['Proceed with conditional offer', 'Hold', 'Close candidate'], { full: true })
+      ] }
+    ]
+  }
+};
+
+const SC_DAYS = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+const SC_OPEN = ['New', 'Reviewing', 'Phone Screen', 'Interview Scheduled'];
+let scTimer = null;
+
+function scChip(a){
+  const s = (S.data.scorecards || {})[a.id];
+  if (!s) return '';
+  const bad = s.safety === 'Yes' || s.rec === 'Do not recommend';
+  return `<div class="scchip ${bad ? 'bad' : ''}" data-sc="${esc(a.id)}" data-tip="Open interview scorecard">📝 ${s.avg ? Number(s.avg).toFixed(1) + ' avg · ' + s.asked + ' asked' : 'Scorecard saved'}${s.rec ? ' · ' + esc(s.rec) : ''}</div>`;
+}
+function scGuessGuide(a){ return /\bLPN\b|\bRN\b|nurse/i.test(a.position || '') ? 'nurse' : 'caregiver'; }
+function scG(){ return SC_GUIDES[S.sc.g]; }
+function scV(){ return S.sc.vals[S.sc.g] || (S.sc.vals[S.sc.g] = {}); }
+function scQs(g){ return g.sections.filter(s => s.q).reduce((x, s) => x.concat(s.q), []); }
+function scDraftKey(id){ return 'hc_sc_' + id; }
+function scDraftGet(id){ try { return JSON.parse(localStorage.getItem(scDraftKey(id)) || 'null'); } catch(e){ return null; } }
+function scDraftDel(id){ try { localStorage.removeItem(scDraftKey(id)); } catch(e){} }
+function scDraftSave(){
+  if (!S.sc) return;
+  try { localStorage.setItem(scDraftKey(S.sc.a.id), JSON.stringify({ g: S.sc.g, vals: S.sc.vals[S.sc.g], t: Date.now() })); } catch(e){ return; }
+  $('scDraft').textContent = 'Draft kept on this device · ' + new Date().toLocaleTimeString('en-US', { hour:'numeric', minute:'2-digit' });
+}
+
+function scCalc(){
+  const g = scG(), v = scV();
+  let asked = 0, scored = 0, total = 0;
+  const low = [], missingReq = [], unscored = [];
+  scQs(g).forEach(q => {
+    const s = v['q' + q.id] || {};
+    if (!(q.req || s.asked)) return;
+    asked++;
+    if (s.score) { scored++; total += s.score; if (s.score === 1) low.push(q.id); }
+    else if (q.req) missingReq.push(q.id);
+    else unscored.push(q.id);
+  });
+  return { asked, scored, total, max: scored * 5, avg: scored ? Math.round(total / scored * 10) / 10 : 0, low, missingReq, unscored };
+}
+
+function scBtn(k, v, on, multi){ return `<button type="button" class="opt ${on ? 'on' : ''}" data-k="${esc(k)}" data-v="${esc(v)}"${multi ? ' data-m="1"' : ''}>${esc(v)}</button>`; }
+
+function scField(f, v){
+  const val = v[f.k];
+  const full = f.full ? ' sc-full' : '';
+  if (f.ty === 'note') return `<div class="sc-note sc-full">${esc(f.l)}</div>`;
+  if (['text', 'date', 'time', 'number'].includes(f.ty)) return `<label class="field${full}"><span>${esc(f.l)}</span><input type="${f.ty}" data-k="${f.k}" value="${esc(val || '')}"></label>`;
+  if (f.ty === 'area') return `<label class="field sc-full"><span>${esc(f.l)}</span><textarea data-k="${f.k}">${esc(val || '')}</textarea></label>`;
+  if (f.ty === 'radio') return `<div class="field${full}"><span>${esc(f.l)}</span><div class="opts">${f.opts.map(o => scBtn(f.k, o, val === o)).join('')}</div></div>`;
+  if (f.ty === 'checks') return `<div class="field${full}"><span>${esc(f.l)}</span><div class="opts">${f.opts.map(o => scBtn(f.k, o, (val || []).includes(o), true)).join('')}</div></div>`;
+  if (f.ty === 'tri') return `<div class="field sc-full">${f.l ? `<div class="tri-h">${esc(f.l)}</div>` : ''}${f.items.map((it, i) => `<div class="tri"><div>${esc(it)}</div><div class="opts">${f.opts.map(o => scBtn(f.k + '_' + i, o, v[f.k + '_' + i] === o)).join('')}</div></div>`).join('')}</div>`;
+  if (f.ty === 'avail') {
+    const sel = v.avail || [];
+    return `<div class="field sc-full" style="overflow-x:auto"><table class="avail"><tr><th></th>${SC_DAYS.map(d => `<th>${d}</th>`).join('')}</tr>${['Day', 'Eve', 'Night'].map(p => `<tr><th>${p}</th>${SC_DAYS.map(d => `<td>${scBtn('avail', d + ' ' + p, sel.includes(d + ' ' + p), true).replace('>' + esc(d + ' ' + p) + '<', '>' + (sel.includes(d + ' ' + p) ? '✓' : '–') + '<')}</td>`).join('')}</tr>`).join('')}</table></div>`;
+  }
+  return '';
+}
+
+function scQuestion(q, g, v){
+  const s = v['q' + q.id] || {};
+  const asked = q.req || s.asked;
+  const sc = s.score ? g.scale[s.score - 1] : null;
+  return `<div class="q ${asked ? 'on' : 'off'}">
+    <div class="q-h"><div class="n">${esc(q.id)}</div><div class="t"><small>${esc(q.short)}</small>${esc(q.q)}</div>${q.req ? '<span class="req">REQUIRED</span>' : `<button type="button" class="ask ${asked ? 'on' : ''}" data-ask="${esc(q.id)}">${asked ? '✓ Asked' : '+ Ask this'}</button>`}</div>
+    <div class="q-body">
+      <div class="listen"><b>${esc(q.lf || 'Listen for')}:</b> ${esc(q.listen)}</div>
+      <label class="field"><span>What they said</span><textarea data-qn="${esc(q.id)}" placeholder="Their answer and the examples they gave">${esc(s.notes || '')}</textarea></label>
+      <div class="scores"><span class="sl">Score</span>${[1, 2, 3, 4, 5].map(n => `<button type="button" class="sb ${s.score === n ? 'on' : ''} ${s.score === n && n === 1 ? 'low' : ''}" data-qs="${esc(q.id)}" data-n="${n}" data-tip="${n} · ${esc(g.scale[n - 1][0])}">${n}</button>`).join('')}<span class="sdesc">${sc ? '<b>' + esc(sc[0]) + '</b> — ' + esc(sc[1]) : ''}</span></div>
+    </div>
+  </div>`;
+}
+
+function scSummary(g){
+  const c = scCalc();
+  const v = scV();
+  const warn = [];
+  if (c.missingReq.length) warn.push(['bad', 'Required question ' + c.missingReq.join(' and ') + ' still needs a score.']);
+  if (c.asked < g.min) warn.push(['', c.asked + ' of the minimum ' + g.min + ' questions asked so far.']);
+  if (c.unscored.length) warn.push(['', 'Asked but not scored yet: ' + c.unscored.join(', ') + '.']);
+  if (c.low.length) warn.push(['bad', 'Scored 1 on ' + c.low.join(', ') + ' — consider marking a concern below.']);
+  return `<div class="sumtiles">
+    <div><small>QUESTIONS ASKED</small><b>${c.asked}</b> <span>min ${g.min}</span></div>
+    <div><small>TOTAL SCORE</small><b>${c.total}</b> <span>of ${c.max}</span></div>
+    <div><small>AVERAGE</small><b>${c.scored ? c.avg.toFixed(1) : '—'}</b> <span>out of 5</span></div>
+    <div><small>RECOMMENDATION</small><span style="font-size:14px;font-weight:700;color:#fff;display:block;margin-top:6px">${esc(v.rec || 'Not chosen yet')}</span></div>
+  </div>${warn.map(w => `<div class="sc-warn ${w[0]}">${esc(w[1])}</div>`).join('')}`;
+}
+
+function scRender(){
+  const g = scG(), v = scV();
+  const sheet = $('scModal').querySelector('.sheet');
+  const top = sheet.scrollTop;
+  const scale = `<div class="scale">${g.scale.map((s, i) => `<div><b>${i + 1} · ${esc(s[0])}</b>${esc(s[1])}</div>`).join('')}</div>`;
+  let firstQ = true;
+  $('scBody').innerHTML = (S.sc.restored ? `<div class="sc-warn">Restored your unsaved notes from ${new Date(S.sc.restored).toLocaleString('en-US', { month:'short', day:'numeric', hour:'numeric', minute:'2-digit' })}.</div>` : '') +
+    g.sections.map((sec, i) => {
+      const folded = S.sc.fold[i] === undefined ? !!sec.fold : S.sc.fold[i];
+      let inner = '';
+      if (sec.note) inner += `<div class="sc-note">${esc(sec.note)}</div>`;
+      if (sec.q) { if (firstQ) { inner += scale; firstQ = false; } inner += sec.q.map(q => scQuestion(q, g, v)).join(''); }
+      if (sec.sum) inner += scSummary(g);
+      if (sec.f) inner += `<div class="sc-grid">${sec.f.map(f => scField(f, v)).join('')}</div>`;
+      return `<section class="sc-sec ${folded ? 'fold' : ''}"><h4 data-fold="${i}">${esc(sec.t)}<small>${folded ? 'Show ▼' : 'Hide ▲'}</small></h4><div class="sc-in">${inner}</div></section>`;
+    }).join('');
+  sheet.scrollTop = top;
+  scStats();
+}
+
+function scStats(){
+  const c = scCalc(), g = scG();
+  $('scStats').innerHTML = `<span>Asked <b>${c.asked}</b> / min ${g.min}</span><span>Total <b>${c.total}</b> of ${c.max}</span><span>Average <b>${c.scored ? c.avg.toFixed(1) : '—'}</b></span>${c.low.length ? '<span>⚠ Low score on ' + esc(c.low.join(', ')) + '</span>' : ''}`;
+}
+
+function scTouch(){
+  scStats();
+  clearTimeout(scTimer);
+  scTimer = setTimeout(scDraftSave, 600);
+}
+
+async function openScorecard(id){
+  const a = S.data.applicants.find(x => x.id === id);
+  if (!a) return;
+  S.sc = { a, g: scGuessGuide(a), vals: { caregiver: {}, nurse: {} }, fold: {}, restored: 0 };
+  $('scTitle').textContent = 'Interview Scorecard · ' + fullName(a);
+  $('scSub').textContent = a.position + ' · ' + a.program + ' · ' + a.id;
+  $('scGuide').innerHTML = Object.keys(SC_GUIDES).map(k => `<option value="${k}">${esc(SC_GUIDES[k].name)}</option>`).join('');
+  $('scMarkWrap').classList.toggle('hide', !SC_OPEN.includes(a.status));
+  $('scMark').checked = true;
+  $('scDraft').textContent = '';
+  $('scBody').innerHTML = '<div class="empty">Loading scorecard…</div>';
+  $('scStats').innerHTML = '';
+  $('scModal').classList.remove('hide');
+  let savedAt = 0;
+  try {
+    const r = await call('ivGet', { row: a.row, id: a.id });
+    if (r.scorecard) {
+      if (SC_GUIDES[r.scorecard.guideKey]) S.sc.g = r.scorecard.guideKey;
+      S.sc.vals[S.sc.g] = r.scorecard.values || {};
+      savedAt = r.scorecard.savedAt || 0;
+      $('scDraft').textContent = 'Last saved ' + (savedAt ? new Date(savedAt).toLocaleString('en-US', { month:'short', day:'numeric', hour:'numeric', minute:'2-digit' }) : '') + (r.scorecard.savedBy ? ' by ' + r.scorecard.savedBy : '');
+    }
+  } catch (e) {
+    if (!S.sc || S.sc.a !== a) return;
+    toast(e.message, true);
+  }
+  if (!S.sc || S.sc.a !== a) return;
+  const d = scDraftGet(a.id);
+  if (d && SC_GUIDES[d.g] && d.t > savedAt) { S.sc.g = d.g; S.sc.vals[d.g] = d.vals || {}; S.sc.restored = d.t; }
+  const v = scV();
+  if (!v.date && a.interview) v.date = a.interview.slice(0, 10);
+  if (!v.time && a.interview && a.interview.length > 10) v.time = a.interview.slice(11, 16);
+  if (!v.interviewer) v.interviewer = store.get('hc_name');
+  if (!v.primary) v.primary = store.get('hc_name');
+  $('scGuide').value = S.sc.g;
+  scRender();
+}
+
+function closeScorecard(){
+  $('scModal').classList.add('hide');
+  if (S.sc) { clearTimeout(scTimer); }
+  S.sc = null;
+}
+
+function scRowsFor(f, v){
+  if (f.ty === 'note') return [];
+  if (f.ty === 'tri') return f.items.map((it, i) => [it, v[f.k + '_' + i] || '']);
+  if (f.ty === 'checks' || f.ty === 'avail') return [[f.l, (v[f.k] || []).join(', ')]];
+  return [[f.l, v[f.k] || '']];
+}
+
+async function saveScorecard(){
+  if (!S.sc) return;
+  const a = S.sc.a, g = scG(), v = scV(), c = scCalc();
+  if (c.missingReq.length && !confirm('Required question ' + c.missingReq.join(' and ') + ' has no score yet. Save anyway?')) return;
+  if (c.asked < g.min && !confirm('Only ' + c.asked + ' question' + (c.asked === 1 ? '' : 's') + ' asked — your guide calls for at least ' + g.min + '. Save anyway?')) return;
+  const rows = [];
+  g.sections.forEach(sec => {
+    if (sec.q) sec.q.forEach(q => {
+      const s = v['q' + q.id] || {};
+      if (q.req || s.asked) rows.push([sec.t, q.id + '. ' + q.short, q.q, s.score || '', s.notes || '']);
+    });
+    if (sec.f) sec.f.forEach(f => scRowsFor(f, v).forEach(([lab, val]) => { if (val !== '') rows.push([sec.t, lab, '', '', val]); }));
+  });
+  const markWanted = !$('scMarkWrap').classList.contains('hide') && $('scMark').checked;
+  $('scSave').disabled = true; $('scSave').textContent = 'Saving…';
+  try {
+    const r = await call('ivSave', {
+      row: a.row, id: a.id, sender: store.get('hc_name'), markInterviewed: markWanted,
+      scorecard: {
+        guideKey: S.sc.g, guide: g.name, values: v,
+        interviewDate: v.date || '', interviewTime: v.time || '', interviewer: v.interviewer || '',
+        asked: c.asked, total: c.total, max: c.max, avg: c.avg,
+        safety: v.safety || '', recommendation: v.rec || '', bestFit: (v.fit || []).join(', '), decision: v.decision || '',
+        strengths: v.strengths || '', concerns: [v.concerns, v.safetyNote].filter(Boolean).join(' · '), rows
+      }
+    });
+    scDraftDel(a.id);
+    closeScorecard();
+    toast(r.message);
+    await load(true);
+  } catch (e) { toast(e.message, true); }
+  $('scSave').disabled = false; $('scSave').textContent = 'Save Scorecard';
+}
+
+$('scBody').addEventListener('input', e => {
+  if (!S.sc) return;
+  const t = e.target, v = scV();
+  if (t.dataset.k) v[t.dataset.k] = t.value;
+  else if (t.dataset.qn) { const k = 'q' + t.dataset.qn; v[k] = Object.assign({}, v[k], { notes: t.value }); }
+  else return;
+  scTouch();
+});
+
+$('scBody').addEventListener('click', e => {
+  if (!S.sc) return;
+  const b = e.target.closest('button, h4[data-fold]');
+  if (!b) return;
+  const v = scV();
+  if (b.dataset.fold !== undefined) {
+    const i = Number(b.dataset.fold);
+    const sec = scG().sections[i];
+    S.sc.fold[i] = !(S.sc.fold[i] === undefined ? !!sec.fold : S.sc.fold[i]);
+    scRender();
+    return;
+  }
+  if (b.dataset.ask) { const k = 'q' + b.dataset.ask; v[k] = Object.assign({}, v[k], { asked: !(v[k] || {}).asked }); }
+  else if (b.dataset.qs) { const k = 'q' + b.dataset.qs, n = Number(b.dataset.n); v[k] = Object.assign({}, v[k], { score: (v[k] || {}).score === n ? 0 : n }); }
+  else if (b.dataset.k) {
+    const k = b.dataset.k, val = b.dataset.v;
+    if (b.dataset.m) { const arr = (v[k] || []).slice(); const i = arr.indexOf(val); if (i > -1) arr.splice(i, 1); else arr.push(val); v[k] = arr; }
+    else v[k] = v[k] === val ? '' : val;
+  } else return;
+  scRender();
+  scTouch();
+});
+
+$('scGuide').onchange = () => {
+  if (!S.sc) return;
+  S.sc.g = $('scGuide').value;
+  S.sc.fold = {};
+  const v = scV();
+  if (!v.interviewer) v.interviewer = store.get('hc_name');
+  if (!v.primary) v.primary = store.get('hc_name');
+  if (!v.date && S.sc.a.interview) v.date = S.sc.a.interview.slice(0, 10);
+  if (!v.time && S.sc.a.interview && S.sc.a.interview.length > 10) v.time = S.sc.a.interview.slice(11, 16);
+  scRender();
+  scTouch();
+};
+$('scClose').onclick = closeScorecard;
+$('scCancel').onclick = closeScorecard;
+$('scSave').onclick = saveScorecard;
+
 async function load(quiet){
   if (!quiet) $('main').classList.add('loading');
   try {
@@ -604,7 +1142,11 @@ $('mClose').onclick = closeModal;
 $('mCancel').onclick = closeModal;
 $('mSend').onclick = sendEmail;
 $('modal').addEventListener('click', e => { if (e.target === $('modal')) closeModal(); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('modal').classList.contains('hide')) closeModal(); });
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  if (!$('scModal').classList.contains('hide')) closeScorecard();
+  else if (!$('modal').classList.contains('hide')) closeModal();
+});
 
 const tip = $('tip');
 document.addEventListener('mousemove', e => {

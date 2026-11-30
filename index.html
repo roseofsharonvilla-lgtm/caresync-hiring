@@ -469,6 +469,7 @@ function renderList(){
         ${(nextStep(a) || {}).sc ? '' : `<button class="btn btn-soft" data-sc="${esc(a.id)}">📝 ${(S.data.scorecards || {})[a.id] ? 'Scorecard' : 'Interview Scorecard'}</button>`}
         ${a.status === 'Hired' || a.status === 'Not Hired' || a.status === 'Withdrawn' ? '' : `<button class="btn btn-danger" data-act="Not Moving Forward" data-id="${esc(a.id)}">Not a Fit</button>`}
         <button class="btn btn-soft" data-act="" data-id="${esc(a.id)}">✉ Other Email</button>
+        ${['Interviewed', 'Offer Extended', 'Hired'].indexOf(a.status) > -1 ? `<button class="btn btn-soft" data-wp="${esc(a.id)}">📄 Welcome Packet</button>` : ''}
         <button class="btn btn-soft" data-more="${esc(a.id)}">${open ? 'Less ▲' : 'Details ▼'}</button>
       </div>
       ${open ? `<div class="more">
@@ -484,6 +485,7 @@ function renderList(){
   }).join('');
   $('apps').querySelectorAll('[data-act]').forEach(b => b.onclick = () => openModal(b.dataset.id, b.dataset.act));
   $('apps').querySelectorAll('[data-setf]').forEach(b => b.onclick = () => quickField(b));
+  $('apps').querySelectorAll('[data-wp]').forEach(b => b.onclick = () => openPacket(b.dataset.wp));
   $('apps').querySelectorAll('[data-sc]').forEach(b => b.onclick = () => openScorecard(b.dataset.sc));
   $('apps').querySelectorAll('[data-more]').forEach(b => b.onclick = () => { S.open[b.dataset.more] = !S.open[b.dataset.more]; renderList(); });
   $('apps').querySelectorAll('select[data-field]').forEach(s => s.onchange = () => setField(s));
@@ -1091,6 +1093,61 @@ $('scGuide').onchange = () => {
 $('scClose').onclick = closeScorecard;
 $('scCancel').onclick = closeScorecard;
 $('scSave').onclick = saveScorecard;
+
+function openPacket(id){
+  const a = (S.data.applicants || []).find(x => String(x.id) === String(id));
+  if (!a) return;
+  const old = document.getElementById('wpModal');
+  if (old) old.remove();
+  const w = document.createElement('div');
+  w.className = 'modal';
+  w.id = 'wpModal';
+  const shifts = ['First', 'Second', 'Third', 'Other'];
+  w.innerHTML =
+    '<div class="sheet" role="dialog" aria-modal="true">' +
+      '<div class="sheet-h"><div><h3>📄 Welcome Packet</h3><p>' + esc(fullName(a)) + ' · ' + esc(a.position) + '</p></div><button class="x" id="wpClose" aria-label="Close">×</button></div>' +
+      '<div class="sheet-b">' +
+        '<div class="hint">Name, position and the company phone fill in automatically. Anything you leave blank stays as a blank line on the packet.</div>' +
+        '<div class="row2"><label class="field"><span>Training Pay ($ per hour)</span><input id="wpTr" inputmode="decimal" placeholder="0.00"></label>' +
+        '<label class="field"><span>Pay After Training ($ per hour)</span><input id="wpAr" inputmode="decimal" placeholder="0.00"></label></div>' +
+        '<div class="row2"><label class="field"><span>Employment Status</span><select id="wpStatus"><option value="">Choose…</option><option>Full time</option><option>Part time</option><option>PRN</option></select></label>' +
+        '<label class="field"><span>Assigned Shift</span><input id="wpShift" list="wpShifts"><datalist id="wpShifts">' + shifts.map(s => '<option value="' + s + '">').join('') + '</datalist></label></div>' +
+        '<div class="row2"><label class="field"><span>Shift Start Time</span><input type="time" id="wpSt"></label>' +
+        '<label class="field"><span>Shift End Time</span><input type="time" id="wpEn"></label></div>' +
+        '<label class="field"><span>Scheduled Days</span><input id="wpDays" placeholder="Example: Monday, Wednesday, Friday"></label>' +
+        '<div class="row2"><label class="field"><span>Average Weekly Hours</span><input id="wpHours" inputmode="decimal"></label>' +
+        '<label class="field"><span>Primary Supervisor</span><input id="wpSup"></label></div>' +
+        '<label class="field"><span>Start Date</span><input type="date" id="wpStart"></label>' +
+        '<div class="hint">Leave the start date blank while you wait on background check results. The packet will say it will be confirmed.</div>' +
+        '<div class="hint" id="wpDone"></div>' +
+      '</div>' +
+      '<div class="sheet-f"><button class="btn btn-soft" id="wpCancel">Close</button><button class="btn btn-green" id="wpGo">Create Packet</button></div>' +
+    '</div>';
+  document.body.appendChild(w);
+  const g = k => document.getElementById(k);
+  g('wpShift').value = a.shift || '';
+  g('wpStart').value = /^\d{4}-\d{2}-\d{2}$/.test(a.start || '') ? a.start : '';
+  const shut = () => w.remove();
+  g('wpClose').onclick = shut;
+  g('wpCancel').onclick = shut;
+  w.onclick = e => { if (e.target === w) shut(); };
+  g('wpGo').onclick = async () => {
+    const b = g('wpGo');
+    b.disabled = true;
+    b.textContent = 'Creating…';
+    try {
+      const j = await call('packet', { row: a.row, id: a.id, trainingRate: g('wpTr').value, afterRate: g('wpAr').value, status: g('wpStatus').value, shift: g('wpShift').value, shiftStart: g('wpSt').value, shiftEnd: g('wpEn').value, days: g('wpDays').value, hours: g('wpHours').value, supervisor: g('wpSup').value, startDate: g('wpStart').value });
+      g('wpDone').innerHTML = '✅ ' + esc(j.message) + ' <a href="' + esc(j.url) + '" target="_blank" rel="noopener">Open the Welcome Packet ↗</a>';
+      b.textContent = 'Create Another';
+      toast(j.message);
+      load(true);
+    } catch (e) {
+      toast(e.message, true);
+      b.textContent = 'Create Packet';
+    }
+    b.disabled = false;
+  };
+}
 
 async function load(quiet){
   if (!quiet) $('main').classList.add('loading');

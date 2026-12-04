@@ -121,6 +121,21 @@ main{max-width:1280px;margin:0 auto;padding:22px 24px 60px}
 .iv .meta{color:var(--muted);font-size:12px}
 .iv .acts .btn{padding:7px 11px;font-size:12px;border-radius:9px;text-decoration:none}
 .unm{margin-top:12px;background:var(--gold-soft);color:var(--gold-ink);border-radius:10px;padding:10px 12px;font-size:12px}
+.btn-app{background:var(--navy);color:#fff}
+.btn-res{background:var(--gold);color:#fff}
+.va h4{margin:16px 0 8px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.va h4:first-child{margin-top:0}
+.va-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px}
+.va-grid div{font-size:14px;word-break:break-word}
+.va-grid b{display:block;font-size:11px;font-weight:500;color:var(--muted);margin-bottom:2px}
+.va-res{display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:var(--cream);border-radius:12px;padding:12px 14px;font-size:13px}
+.va-res a{text-decoration:none}
+.va-grid .va-wide{grid-column:1/-1}
+.va-sub{font-weight:600;font-size:13px;color:var(--navy);margin:12px 0 6px;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.va-ts{font-size:12px;color:var(--muted);margin:10px 0 0}
+.va-load{margin-top:14px;font-size:13px;color:var(--muted);background:var(--cream);border-radius:10px;padding:10px 12px}
+.va-notes{white-space:pre-wrap;font-size:13px;background:var(--cream);border-radius:10px;padding:10px 12px}
+@media(max-width:600px){.va-grid{grid-template-columns:1fr}}
 .notes{grid-column:1/-1;font-size:12px;color:var(--muted);background:var(--cream);border-radius:8px;padding:8px 10px}
 .modal{position:fixed;inset:0;background:rgba(17,24,39,.55);display:grid;place-items:center;padding:16px;z-index:50}
 .sheet{background:#fff;border-radius:18px;width:100%;max-width:640px;max-height:92vh;overflow:auto;box-shadow:0 30px 60px rgba(0,0,0,.35)}
@@ -284,6 +299,14 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:10px 0 30px}
       <label class="field"><span>After sending, set status to</span><select id="mStatus"></select></label>
     </div>
     <div class="sheet-f"><button class="btn btn-soft" id="mCancel">Cancel</button><button class="btn btn-green" id="mSend">Send Email</button></div>
+  </div>
+</div>
+
+<div class="modal hide" id="vaModal">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="vaTitle">
+    <div class="sheet-h"><div><h3 id="vaTitle">Application</h3><p id="vaSub"></p></div><button class="x" id="vaClose" aria-label="Close">×</button></div>
+    <div class="sheet-b va" id="vaBody"></div>
+    <div class="sheet-f"><a class="btn btn-soft" id="vaSheet" target="_blank" rel="noopener" style="text-decoration:none">Open Their Row in the Sheet</a><button class="btn btn-green" id="vaDone">Close</button></div>
   </div>
 </div>
 
@@ -465,6 +488,8 @@ function renderList(){
       <div><div class="nm">${esc(fullName(a))}</div><div class="meta">${esc(a.position)} · ${esc(a.program)} · ${esc(a.id)}</div><div class="meta">${esc(a.email || 'No email')} · ${esc(a.phone)}</div></div>
       <div><span class="pill ${esc((a.status || '').replace(/\s/g, '-'))}">${esc(a.status || 'No status')}</span><div class="meta" style="margin-top:5px">Applied ${esc(fmtDate(a.applied))}${a.interview ? ' · Interview ' + esc(fmtDT(a.interview)) : ''}</div>${stepsHtml(a)}${scChip(a)}</div>
       <div class="acts">
+        <button class="btn btn-app" data-va="${esc(a.id)}">📋 View Application</button>
+        <button class="btn btn-res" data-va="${esc(a.id)}">📎 Resume</button>
         ${nextHtml(a)}
         ${(nextStep(a) || {}).sc ? '' : `<button class="btn btn-soft" data-sc="${esc(a.id)}">📝 ${(S.data.scorecards || {})[a.id] ? 'Scorecard' : 'Interview Scorecard'}</button>`}
         ${a.status === 'Hired' || a.status === 'Not Hired' || a.status === 'Withdrawn' ? '' : `<button class="btn btn-danger" data-act="Not Moving Forward" data-id="${esc(a.id)}">Not a Fit</button>`}
@@ -485,11 +510,115 @@ function renderList(){
   }).join('');
   $('apps').querySelectorAll('[data-act]').forEach(b => b.onclick = () => openModal(b.dataset.id, b.dataset.act));
   $('apps').querySelectorAll('[data-setf]').forEach(b => b.onclick = () => quickField(b));
+  $('apps').querySelectorAll('[data-va]').forEach(b => b.onclick = () => openApplication(b.dataset.va));
   $('apps').querySelectorAll('[data-wp]').forEach(b => b.onclick = () => openPacket(b.dataset.wp));
   $('apps').querySelectorAll('[data-sc]').forEach(b => b.onclick = () => openScorecard(b.dataset.sc));
   $('apps').querySelectorAll('[data-more]').forEach(b => b.onclick = () => { S.open[b.dataset.more] = !S.open[b.dataset.more]; renderList(); });
   $('apps').querySelectorAll('select[data-field]').forEach(s => s.onchange = () => setField(s));
 }
+
+function resumeUrl(a){
+  return 'https://mail.google.com/mail/u/?authuser=roseofsharonvilla@gmail.com#search/' + encodeURIComponent('from:' + a.email + ' has:attachment');
+}
+const VA_SECTIONS = [
+  { t: 'Position & Availability', re: /^(Position|Employment Type|Shifts|Date Available|Desired|How Did You Hear)/i },
+  { t: 'Personal Information', re: /^(Legal|Middle|Other Names|Date of Birth|Mobile|Phone|Email|Street|City|State|ZIP)/i },
+  { t: 'Experience & Qualifications', re: /^(Are you|Years of|Do you|Current Cert|Highest|License|Certif)/i },
+  { t: 'Employment History', re: /^(Employer|Please explain any gaps)/i },
+  { t: 'References', re: /^Reference/i },
+  { t: 'Background & Signature', re: /^(Have you|If yes|Background|Applicant Cert|Electronic Sig)/i }
+];
+const isUrl = x => /^https?:\/\/\S+$/.test(x);
+function vaVal(x){
+  const parts = String(x).split(/,\s*(?=https?:\/\/)/);
+  if (parts.every(isUrl)) return parts.map((u, i) => `<a href="${esc(u)}" target="_blank" rel="noopener">Open file${parts.length > 1 ? ' ' + (i + 1) : ''}</a>`).join(' · ');
+  return esc(x);
+}
+function vaResumeFile(r){
+  const hit = (r.answers || []).find(x => /resume/i.test(x.q) && /https?:\/\//.test(x.a));
+  return hit ? hit.a.match(/https?:\/\/[^\s,]+/)[0] : '';
+}
+function vaResume(a, file){
+  const asked = sent(a, 'Request Resume');
+  const link = file || (a.email ? resumeUrl(a) : '');
+  const msg = file ? 'They uploaded a resume with their application.'
+    : a.email ? (asked ? 'Resume was requested. This opens the facility Gmail to emails from ' + esc(a.email) + ' with attachments.' : 'Opens the facility Gmail to any emails from ' + esc(a.email) + ' with attachments.')
+    : 'No email on file, so a resume can’t be looked up.';
+  return `<div class="va-res">
+      ${link ? `<a class="btn btn-res" href="${esc(link)}" target="_blank" rel="noopener">📎 ${file ? 'Open Resume' : 'Open Resume Email'}</a>` : ''}
+      <span>${msg}</span>
+      ${!file && a.email && !asked ? `<button class="btn btn-soft" id="vaReq">✉ Request Resume</button>` : ''}
+    </div>`;
+}
+function vaGrid(rows){
+  return `<div class="va-grid">${rows.map(r => `<div${r.wide ? ' class="va-wide"' : ''}><b>${esc(r.q)}</b>${r.html || vaVal(r.a)}</div>`).join('')}</div>`;
+}
+function vaFull(a, r){
+  const rest = (r.answers || []).filter(x => !/^Timestamp$/i.test(x.q) && !/resume/i.test(x.q));
+  const used = new Set();
+  let html = '';
+  VA_SECTIONS.forEach(sec => {
+    const rows = rest.filter(x => !used.has(x) && sec.re.test(x.q));
+    rows.forEach(x => used.add(x));
+    if (!rows.length) return;
+    if (sec.t === 'Employment History' || sec.t === 'References') {
+      const groups = {};
+      rows.forEach(x => {
+        const m = x.q.match(/^(Employer|Reference)\s*(\d+)\s*[–-]\s*(.*)$/i);
+        const k = m ? m[1] + ' ' + m[2] : 'Other';
+        (groups[k] = groups[k] || []).push(m ? { q: m[3], a: x.a, wide: /Duties|Reason|explain/i.test(m[3]) } : { q: x.q, a: x.a, wide: true });
+      });
+      html += `<h4>${sec.t}</h4>` + Object.keys(groups).map(k => `${k === 'Other' ? '' : `<div class="va-sub">${esc(k)}</div>`}${vaGrid(groups[k])}`).join('');
+    } else {
+      html += `<h4>${sec.t}</h4>` + vaGrid(rows.map(x => Object.assign({ wide: x.q.length > 45 || x.a.length > 60 }, x)));
+    }
+  });
+  const other = rest.filter(x => !used.has(x));
+  if (other.length) html += `<h4>Other Answers</h4>` + vaGrid(other.map(x => Object.assign({ wide: true }, x)));
+  const ts = (r.answers || []).find(x => /^Timestamp$/i.test(x.q));
+  return (ts ? `<div class="va-ts">Submitted ${esc(ts.a)}</div>` : '') + html;
+}
+function vaProgress(a){
+  const f = (l, x) => ({ q: l, a: x || '—' });
+  return `<h4>Hiring Progress</h4>` + vaGrid([
+    f('Status', a.status), f('Hireable', a.hireable), f('Background Check', a.background), f('Abuse Registry Check', a.registry),
+    f('Drug Screen', a.drug), f('References Checked', a.refs), f('Credentials Verified', a.creds),
+    f('Interview', fmtDT(a.interview)), f('Assigned Shift', a.shift), f('Start Date', fmtDate(a.start))
+  ]) + (a.notes ? `<h4>Notes</h4><div class="va-notes">${esc(a.notes)}</div>` : '');
+}
+function vaWire(a){
+  const req = $('vaReq');
+  if (req) req.onclick = () => { closeApplication(); openModal(a.id, 'Request Resume'); };
+}
+async function openApplication(id){
+  const a = S.data.applicants.find(x => x.id === id);
+  if (!a) return;
+  S.va = id;
+  const base = String(S.data.sheetUrl || '').split('#')[0];
+  $('vaTitle').textContent = fullName(a);
+  $('vaSub').textContent = [a.position, a.program, a.id].filter(Boolean).join(' · ');
+  $('vaSheet').classList.add('hide');
+  $('vaBody').innerHTML = `<h4>Resume</h4>${vaResume(a, '')}<div class="va-load">Loading their full application…</div>${vaProgress(a)}`;
+  vaWire(a);
+  $('vaModal').classList.remove('hide');
+  try {
+    const r = await call('app', { id });
+    if (S.va !== id) return;
+    const body = r.row ? vaFull(a, r) : '<div class="va-load">Their form answers couldn’t be matched in the Sheet. Use the Sheet to look them up.</div>';
+    $('vaBody').innerHTML = `<h4>Resume</h4>${vaResume(a, vaResumeFile(r))}${body}${vaProgress(a)}`;
+    vaWire(a);
+    if (base) {
+      $('vaSheet').href = r.row ? base + '#gid=' + r.gid + '&range=A' + r.row : base + '#gid=' + r.appsGid + '&range=A' + a.row;
+      $('vaSheet').textContent = r.row ? 'Open Their Answers in the Sheet' : 'Open Their Row in the Sheet';
+      $('vaSheet').classList.remove('hide');
+    }
+  } catch (e) {
+    if (S.va !== id) return;
+    const l = $('vaBody').querySelector('.va-load');
+    if (l) l.textContent = 'Couldn’t load the full application: ' + e.message;
+  }
+}
+function closeApplication(){ $('vaModal').classList.add('hide'); S.va = null; }
 
 const STEPS = ['Applied', 'Interview', 'Prelim Check', 'Offer', 'Screening', 'Hired'];
 function sent(a, t){ return String(a.notes || '').indexOf(t + ' sent') > -1; }
@@ -1154,6 +1283,12 @@ async function load(quiet){
   try {
     S.data = await call('data');
     render();
+    const want = (location.hash.match(/app=([^&]+)/) || [])[1];
+    if (want) {
+      history.replaceState(null, '', location.pathname);
+      const id = decodeURIComponent(want);
+      if (S.data.applicants.some(x => x.id === id)) openApplication(id);
+    }
   } catch (e) {
     if (/passcode/i.test(e.message)) { signOut(e.message); return; }
     toast(e.message, true);
@@ -1196,12 +1331,16 @@ $('mTpl').onchange = loadTpl;
 $('mSubj').addEventListener('input', () => edited.subj = true);
 $('mBody').addEventListener('input', () => edited.body = true);
 $('mClose').onclick = closeModal;
+$('vaClose').onclick = closeApplication;
+$('vaDone').onclick = closeApplication;
+$('vaModal').addEventListener('click', e => { if (e.target === $('vaModal')) closeApplication(); });
 $('mCancel').onclick = closeModal;
 $('mSend').onclick = sendEmail;
 $('modal').addEventListener('click', e => { if (e.target === $('modal')) closeModal(); });
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
-  if (!$('scModal').classList.contains('hide')) closeScorecard();
+  if (!$('vaModal').classList.contains('hide')) closeApplication();
+  else if (!$('scModal').classList.contains('hide')) closeScorecard();
   else if (!$('modal').classList.contains('hide')) closeModal();
 });
 

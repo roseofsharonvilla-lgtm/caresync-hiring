@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Welcome to Rose of Sharon</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Poppins,Arial,sans-serif;background:#F7F4EC;color:#1F2933}
+.hero{background:#1B2A4A;color:#fff;padding:30px 20px 40px;border-bottom:5px solid #C9A54C}
+.wrap{max-width:720px;margin:0 auto}
+.k{color:#F3E9CF;font-size:12px;letter-spacing:1.5px}
+h1{margin:6px 0 4px;font-size:28px;line-height:1.2}
+.sub{color:#D3D1C7;font-size:14px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:-24px auto 0;padding:0 16px;max-width:720px}
+.tile{background:#fff;border-radius:14px;padding:14px;box-shadow:0 4px 14px rgba(27,42,74,.1)}
+.tl{font-size:12px;color:#6B7280}
+.tv{font-size:17px;font-weight:700;margin-top:4px;color:#1B2A4A}
+.card{background:#fff;border-radius:16px;padding:20px;margin:16px;box-shadow:0 4px 14px rgba(27,42,74,.06)}
+h2{font-size:19px;color:#1B2A4A;margin:0 0 12px}
+p,li{font-size:15px;line-height:1.6}
+.btn{display:block;text-align:center;background:#2E6B4F;color:#fff;text-decoration:none;font-weight:700;padding:14px;border-radius:12px;font-size:16px}
+.ms{display:flex;gap:12px;padding:10px 0;border-top:1px solid #eee}
+.ms:first-child{border-top:0}
+.md{min-width:80px;font-weight:700;color:#C9A54C}
+.mt{font-size:15px;line-height:1.5}
+.mdate{display:block;font-size:13px;color:#6B7280;margin-top:2px}
+.big{font-size:32px;font-weight:700;color:#1B2A4A}
+.prog{height:12px;background:#F1EFE8;border-radius:6px;overflow:hidden;margin:6px 0 14px}
+.bar{height:100%;background:#2E6B4F;width:0;transition:width .3s}
+.ack{border:1px solid #e6e2d6;border-radius:12px;padding:14px;margin-top:10px}
+.ack.done{background:#DCEBE3;border-color:#DCEBE3}
+.at{font-weight:700;font-size:16px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.badge{font-size:12px;font-weight:400;padding:4px 10px;border-radius:20px;background:#F1EFE8;color:#6B7280;white-space:nowrap}
+.ack.done .badge{background:#2E6B4F;color:#fff}
+.ax{font-size:14px;line-height:1.5;margin:8px 0}
+.sign{background:#1B2A4A;color:#fff;border:0;border-radius:10px;padding:10px 20px;font-size:15px;font-weight:700;font-family:inherit}
+.sign:disabled{opacity:.6}
+input{width:100%;padding:13px;font-size:16px;border:1px solid #ccc;border-radius:10px;margin-top:6px;font-family:inherit}
+.err{color:#A23B3B;font-size:14px;margin-top:8px;min-height:1em}
+.foot{text-align:center;color:#6B7280;font-size:13px;padding:10px 16px 30px}
+.msg{max-width:520px;margin:80px auto;background:#fff;border-radius:16px;padding:30px;text-align:center;box-shadow:0 4px 14px rgba(27,42,74,.08)}
+</style>
+</head>
+<body>
+<div id="app"><div class="msg">Loading your welcome page...</div></div>
+<script>
+var API = 'https://script.google.com/macros/s/AKfycbwLdDg-zdps_4HEiBZG3zX2ytQxsSOCEzvbeENXxq7sow9oGn0H6ebBcqdLKk1hncwhjA/exec';
+var TOKEN = new URLSearchParams(location.search).get('t') || '';
+var D = null;
+
+function esc(s) {
+  return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function call(body) {
+  return fetch(API, { method: 'POST', body: JSON.stringify(body) }).then(function (r) { return r.json(); }).then(function (j) {
+    if (!j.ok) throw new Error(j.error || 'Something went wrong.');
+    return j;
+  });
+}
+
+function render() {
+  var signed = D.acks.filter(function (a) { return a.signed; }).length;
+  var tiles = [['Start date', D.start], ['Shift', D.shift], ['Pay', D.pay], ['Supervisor', D.supervisor]].map(function (t) {
+    return '<div class="tile"><div class="tl">' + esc(t[0]) + '</div><div class="tv">' + esc(t[1]) + '</div></div>';
+  }).join('');
+  var ms = D.milestones.map(function (m) {
+    return '<div class="ms"><div class="md">' + esc(m.label) + '</div><div class="mt">' + esc(m.text) + (m.date ? '<span class="mdate">' + esc(m.date) + '</span>' : '') + '</div></div>';
+  }).join('');
+  var acks = D.acks.map(function (a, i) {
+    return '<div class="ack' + (a.signed ? ' done' : '') + '" id="ack' + i + '"><div class="at">' + esc(a.title) + '<span class="badge">' + (a.signed ? 'Signed ' + esc(a.signed) : 'Not signed') + '</span></div><div class="ax">' + esc(a.text) + '</div>' +
+      (a.signed ? '' : '<button class="sign" onclick="sign(' + i + ', this)">Sign</button>') + '</div>';
+  }).join('');
+  document.getElementById('app').innerHTML =
+    '<div class="hero"><div class="wrap"><div class="k">ROSE OF SHARON SENIOR VILLA</div><h1>Welcome to the family, ' + esc(D.first) + '</h1><div class="sub">' + esc(D.position) + ' &middot; ' + esc(D.tagline) + '</div></div></div>' +
+    '<div class="tiles">' + tiles + '</div><div class="wrap">' +
+    '<div class="card"><h2>Before your first day</h2>' +
+    '<p><b>What to wear:</b> solid-color scrubs (black preferred) and closed-toe tennis shoes. Your name badge is issued by your third day, and full uniforms come after 60 days.</p>' +
+    '<p><b>What to bring:</b> photo ID and your work eligibility documents for the I-9 (your choice from the approved list), plus your CPR / First Aid card if you have one.</p>' +
+    '<p><b>When you arrive:</b> come 5 minutes early and check in with ' + esc(D.checkIn) + '.</p>' +
+    '<p><b>Training:</b> 15 days if you have 1+ year of experience, 30 days if you have less. Your supervisor will walk you through it.</p></div>' +
+    '<div class="card"><h2>Your first 90 days</h2>' + ms + '</div>' +
+    '<div class="card"><h2>Employee Handbook</h2><p>Our policies, attendance rules, benefits and what a shift looks like are all in one place. Please read it before you sign below.</p><a class="btn" href="' + esc(D.handbook) + '" target="_blank" rel="noopener">Open the Employee Handbook</a></div>' +
+    '<div class="card"><h2>Sign-offs</h2><div class="big" id="cnt">' + signed + ' of ' + D.acks.length + '</div><div class="prog"><div class="bar" id="bar"></div></div>' +
+    '<p>Type your full name once, then tap Sign on each item. You can finish these on your first day of training with your supervisor.</p>' +
+    '<input id="nm" placeholder="Your full name" autocomplete="name"><div class="err" id="err"></div>' + acks + '</div>' +
+    '<div class="foot">Questions? Call ' + esc(D.phone) + ' &middot; ' + esc(D.facility) + '</div></div>';
+  setBar(signed);
+}
+
+function setBar(n) {
+  document.getElementById('cnt').textContent = n + ' of ' + D.acks.length;
+  document.getElementById('bar').style.width = Math.round(n / D.acks.length * 100) + '%';
+}
+
+function sign(i, btn) {
+  var nm = document.getElementById('nm').value.trim();
+  var err = document.getElementById('err');
+  err.textContent = '';
+  if (nm.length < 3) { err.textContent = 'Type your full name above first.'; document.getElementById('nm').focus(); return; }
+  btn.disabled = true;
+  btn.textContent = 'Signing...';
+  call({ action: 'obSign', t: TOKEN, key: D.acks[i].key, name: nm }).then(function (r) {
+    D.acks[i].signed = 'today';
+    var box = document.getElementById('ack' + i);
+    box.className = 'ack done';
+    box.querySelector('.badge').textContent = 'Signed today';
+    btn.remove();
+    setBar(r.done);
+  }).catch(function (e) {
+    btn.disabled = false;
+    btn.textContent = 'Sign';
+    err.textContent = e.message;
+  });
+}
+
+function fail(m) {
+  document.getElementById('app').innerHTML = '<div class="msg">' + esc(m) + '</div>';
+}
+
+if (!TOKEN) fail('This welcome page link is missing its code. Please use the link in your welcome email.');
+else call({ action: 'obGet', t: TOKEN }).then(function (j) { D = j; render(); }).catch(function (e) { fail(e.message); });
+</script>
+</body>
+</html>

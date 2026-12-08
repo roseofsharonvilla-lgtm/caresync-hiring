@@ -485,7 +485,7 @@ function renderList(){
   $('apps').innerHTML = list.map(a => {
     const open = S.open[a.id];
     return `<article class="app">
-      <div><div class="nm">${esc(fullName(a))}</div><div class="meta">${esc(a.position)} · ${esc(a.program)} · ${esc(a.id)}</div><div class="meta">${esc(a.email || 'No email')} · ${esc(a.phone)}</div></div>
+      <div><div class="nm">${esc(fullName(a))}</div><div class="meta">${esc(a.position)} · ${esc(a.program)} · ${esc(a.id)}</div><div class="meta">${esc(a.email || 'No email')} · ${esc(a.phone)}</div><div class="meta" style="font-weight:600">Desired pay: ${a.pay ? '$' + esc(String(a.pay).replace(/^\$/, '')) + '/hr' : 'Not given'}</div></div>
       <div><span class="pill ${esc((a.status || '').replace(/\s/g, '-'))}">${esc(a.status || 'No status')}</span><div class="meta" style="margin-top:5px">Applied ${esc(fmtDate(a.applied))}${a.interview ? ' · Interview ' + esc(fmtDT(a.interview)) : ''}</div>${stepsHtml(a)}${scChip(a)}</div>
       <div class="acts">
         <button class="btn btn-app" data-va="${esc(a.id)}">📋 View Application</button>
